@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI Bahasa Inggris Kelas 7 Semester 2 — Simple Present Tense</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Tipografi & gaya visual ceria ramah siswa SMP & layar PID */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #eef6ff;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Inter', system-ui, sans-serif;
+    }
+
+    /* Pola latar belakang cerah khas ruang kelas & infografik */
+    .bg-classroom-grid {
+      background-color: #e8f3ff;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(250, 204, 21, 0.24) 0%, transparent 32%),
+        radial-gradient(circle at 88% 18%, rgba(59, 130, 246, 0.18) 0%, transparent 34%),
+        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.14) 0%, transparent 40%);
+    }
+
+    /* Efek kartu berdimensi lembut untuk layar sentuh / PID */
+    .card-pop {
+      border-radius: 1.25rem;
+      box-shadow: 0 8px 0 rgba(15, 23, 42, 0.08), 0 14px 28px rgba(30, 58, 138, 0.12);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .card-pop:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn- tactile {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-tactile:active {
+      transform: translateY(3px);
+    }
+
+    /* Sticky note kuning seperti di infografik */
+    .sticky-note-yellow {
+      background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+      box-shadow: 4px 6px 14px rgba(161, 98, 7, 0.22);
+      transform: rotate(2deg);
+    }
+
+    /* Animasi lembut saat feedback muncul */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .animate-pop {
+      animation: popIn 0.22s ease-out forwards;
+    }
+
+    /* Gaya cetak untuk rekap hasil siswa */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .print-area {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-classroom-grid min-h-screen flex flex-col">
+
+  <!-- Toast / Kotak Pesan Notifikasi (Pengganti alert/confirm) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none no-print"></div>
+
+  <!-- Header Utama Aplikasi MPI -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white shadow-lg border-b-4 border-amber-400 no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Logo & Identitas Singkat -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-400 text-blue-950 font-display font-bold text-lg sm:text-xl flex items-center justify-center shadow-md border-2 border-white shrink-0">
+          EN7
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-display font-bold text-base sm:text-xl tracking-wide text-amber-300">
+              SIMPLE PRESENT TENSE
+            </span>
+            <span class="text-[11px] sm:text-xs font-bold bg-blue-700/90 border border-blue-400/40 px-2 py-0.5 rounded-full">
+              Kelas 7 • Semester 2
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-blue-100 truncate max-w-[260px] sm:max-w-md">
+            Media Pembelajaran Interaktif • Nova Nasako (SMPN 1 Kelumpang Barat)
+          </p>
+        </div>
+      </div>
+
+      <!-- Status Siswa Aktif & Tombol Keluar/Ganti Siswa -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <div id="header-student-badge" class="hidden sm:flex items-center gap-2 bg-blue-950/70 border border-blue-400/30 px-3 py-1.5 rounded-xl text-xs sm:text-sm">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <span id="header-student-text" class="font-semibold text-white">Belum Login</span>
+        </div>
+        <button
+          id="btn-switch-student"
+          onclick="navigateTo('login')"
+          class="btn-tactile px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 font-bold text-xs sm:text-sm shadow cursor-pointer"
+          title="Ganti Siswa / Halaman Login"
+        >
+          👤 <span id="btn-login-label">Login Siswa</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bar Navigasi 6 Menu Utama (Ramah Sentuhan PID / Tablet / HP) -->
+    <nav aria-label="Menu Utama" class="bg-blue-950/95 border-t border-blue-700/60">
+      <div class="max-w-7xl mx-auto px-2 sm:px-6 py-2 flex items-center gap-1.5 sm:gap-2 overflow-x-auto">
+        <button data-nav="login" onclick="navigateTo('login')" class="nav-btn flex-1 min-w-[105px] px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+          <span>🔐</span><span>Login</span>
+        </button>
+        <button data-nav="identitas" onclick="navigateTo('identitas')" class="nav-btn flex-1 min-w-[105px] px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+          <span>🪪</span><span>Identitas</span>
+        </button>
+        <button data-nav="materi" onclick="navigateTo('materi')" class="nav-btn flex-1 min-w-[105px] px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+          <span>📘</span><span>Materi</span>
+        </button>
+        <button data-nav="game" onclick="navigateTo('game')" class="nav-btn flex-1 min-w-[125px] px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+          <span>🎮</span><span>Game Edukasi</span>
+        </button>
+        <button data-nav="latihan" onclick="navigateTo('latihan')" class="nav-btn flex-1 min-w-[120px] px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+          <span>📝</span><span>Soal Latihan</span>
+        </button>
+        <button data-nav="refleksi" onclick="navigateTo('refleksi')" class="nav-btn flex-1 min-w-[110px] px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+          <span>🌱</span><span>Refleksi</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Banner Ringkas Progres Siswa (Muncul saat sudah login) -->
+  <div id="student-progress-strip" class="hidden max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4 no-print">
+    <div class="bg-white/95 border-2 border-blue-200 rounded-2xl p-3 sm:px-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm">
+        <span class="font-bold text-blue-900">
+          Siswa: <span id="strip-nama" class="text-blue-700">-</span>
+        </span>
+        <span class="bg-blue-100 text-blue-900 font-bold px-2.5 py-1 rounded-lg">
+          No. Absen: <span id="strip-absen">-</span>
+        </span>
+        <span class="bg-amber-100 text-amber-900 font-bold px-2.5 py-1 rounded-lg">
+          Skor Game: <span id="strip-game">0</span>
+        </span>
+        <span class="bg-emerald-100 text-emerald-900 font-bold px-2.5 py-1 rounded-lg">
+          Nilai Latihan: <span id="strip-latihan">Belum</span>
+        </span>
+        <span class="bg-purple-100 text-purple-900 font-bold px-2.5 py-1 rounded-lg">
+          Refleksi: <span id="strip-refleksi">Belum</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="navigateTo('refleksi')" class="btn-tactile text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-xl cursor-pointer">
+          Lihat Rekap & Refleksi →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Konten Utama Halaman -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- 1. HALAMAN LOGIN                                          -->
+    <!-- ========================================================= -->
+    <section id="page-login" class="page-section space-y-6 animate-pop">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Kolom Kiri: Banner Sambutan Infografik -->
+        <div class="lg:col-span-7 bg-gradient-to-br from-blue-800 via-blue-700 to-indigo-800 text-white rounded-3xl p-6 sm:p-8 card-pop border-4 border-amber-300 flex flex-col justify-between relative overflow-hidden">
+          <div class="space-y-4 relative z-10">
+            <div class="inline-flex flex-wrap items-center gap-2 bg-amber-400 text-blue-950 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-full shadow">
+              <span>🇬🇧 Bahasa Inggris SMP • Kelas 7 Semester 2</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl font-bold leading-tight tracking-tight">
+              SIMPLE PRESENT <span class="text-amber-300">TENSE</span>
+            </h1>
+
+            <div class="inline-block bg-amber-400 text-blue-950 font-extrabold text-sm sm:text-base px-4 py-1.5 rounded-xl shadow">
+              Kebiasaan • Rutinitas • Fakta umum
+            </div>
+
+            <p class="text-blue-100 text-base sm:text-lg font-medium">
+              <strong class="text-amber-200">Let's learn Simple Present Tense!</strong> Masuk dengan Nama Lengkap dan Nomor Absen untuk mulai belajar materi interaktif, bermain game 1P/2P di layar PID, mengerjakan soal latihan, dan menulis refleksi.
+            </p>
+
+            <!-- Kartu Contoh Cepat Sesuai Infografik -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-3.5">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Daily habits</div>
+                <div class="font-bold text-sm sm:text-base mt-1">"I <span class="text-amber-300">walk</span> to school."</div>
+                <button onclick="speakEnglish('I walk to school.')" class="mt-2 text-xs bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded-lg font-semibold cursor-pointer">
+                  🔊 Dengar
+                </button>
+              </div>
+              <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-3.5">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Routines</div>
+                <div class="font-bold text-sm sm:text-base mt-1">"She <span class="text-amber-300">studies</span> every day."</div>
+                <button onclick="speakEnglish('She studies every day.')" class="mt-2 text-xs bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded-lg font-semibold cursor-pointer">
+                  🔊 Dengar
+                </button>
+              </div>
+              <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-3.5">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Facts</div>
+                <div class="font-bold text-sm sm:text-base mt-1">"The sun <span class="text-amber-300">rises</span> in the east."</div>
+                <button onclick="speakEnglish('The sun rises in the east.')" class="mt-2 text-xs bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded-lg font-semibold cursor-pointer">
+                  🔊 Dengar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/20 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-blue-100">
+            <span>Guru: <strong>Nova Nasako</strong> — SMPN 1 Kelumpang Barat</span>
+            <span>Progres tersimpan otomatis</span>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Form Login Siswa -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 card-pop border-2 border-blue-200 flex flex-col justify-center">
+          <div class="mb-6">
+            <span class="inline-block bg-blue-100 text-blue-800 font-bold text-xs px-3 py-1 rounded-full mb-2">
+              Halaman Login Siswa
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-blue-950">
+              Selamat Datang, Siswa Hebat!
+            </h2>
+            <p class="text-slate-600 text-sm mt-1">
+              Silakan isi <strong>Nama Lengkap</strong> dan <strong>Nomor Absen</strong> kamu sebelum memulai pembelajaran.
+            </p>
+          </div>
+
+          <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+            <div>
+              <label for="input-nama" class="block text-sm font-bold text-slate-800 mb-1.5">
+                Nama Lengkap <span class="text-rose-600">*</span>
+              </label>
+              <input
+                id="input-nama"
+                type="text"
+                required
+                placeholder="Contoh: Ahmad Rizky Pratama"
+                class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 outline-none text-base font-medium transition"
+              />
+            </div>
+
+            <div>
+              <label for="input-absen" class="block text-sm font-bold text-slate-800 mb-1.5">
+                Nomor Absen <span class="text-rose-600">*</span>
+              </label>
+              <input
+                id="input-absen"
+                type="text"
+                required
+                placeholder="Contoh: 01 atau 14"
+                class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 outline-none text-base font-medium transition"
+              />
+            </div>
+
+            <div class="pt-2 flex flex-col gap-3">
+              <button
+                type="submit"
+                class="btn-tactile w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-display font-bold text-lg shadow-lg cursor-pointer"
+              >
+                🚀 Masuk & Mulai Belajar
+              </button>
+
+              <button
+                type="button"
+                onclick="fillSampleStudent()"
+                class="btn-tactile w-full py-3 px-4 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-300 font-bold text-sm cursor-pointer"
+              >
+                ⚡ Isi Contoh Siswa (Cepat untuk Uji Coba / PID)
+              </button>
+            </div>
+          </form>
+
+          <!-- Daftar Siswa Tersimpan di Perangkat Ini -->
+          <div id="saved-students-box" class="mt-6 pt-5 border-t border-slate-100 hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Riwayat Siswa di Perangkat Ini
+              </span>
+              <button type="button" onclick="clearCurrentProgress()" class="text-xs font-bold text-rose-600 hover:underline cursor-pointer">
+                Reset Data
+              </button>
+            </div>
+            <div id="saved-students-list" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. HALAMAN IDENTITAS                                      -->
+    <!-- ========================================================= -->
+    <section id="page-identitas" class="page-section hidden space-y-6 animate-pop">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 card-pop border-2 border-blue-200">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
+          <div>
+            <span class="inline-block bg-blue-100 text-blue-800 font-bold text-xs px-3 py-1 rounded-full mb-2">
+              Profil Guru & Kurikulum
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-blue-950">
+              Identitas Pembelajaran
+            </h2>
+          </div>
+          <div class="bg-amber-300 text-blue-950 font-extrabold px-4 py-2 rounded-2xl text-sm shadow-sm">
+            Bahasa Inggris SMP • Kelas 7 Semester 2
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Kartu Identitas Guru -->
+          <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-2xl p-6 space-y-4">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl bg-blue-800 text-amber-300 font-display font-bold text-2xl flex items-center justify-center shadow shrink-0">
+                NN
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Guru Bahasa Inggris</p>
+                <h3 class="font-display text-2xl font-bold text-blue-950">Nova Nasako</h3>
+                <p class="text-sm font-semibold text-slate-700">SMPN 1 Kelumpang Barat</p>
+              </div>
+            </div>
+
+            <dl class="space-y-2.5 text-sm border-t border-blue-200/70 pt-4">
+              <div class="flex justify-between gap-2">
+                <dt class="text-slate-600 font-medium">Nama Guru</dt>
+                <dd class="font-bold text-blue-950 text-right">Nova Nasako</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-slate-600 font-medium">Satuan Pendidikan</dt>
+                <dd class="font-bold text-blue-950 text-right">SMPN 1 Kelumpang Barat</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-slate-600 font-medium">Mata Pelajaran</dt>
+                <dd class="font-bold text-blue-950 text-right">Bahasa Inggris</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-slate-600 font-medium">Kelas / Semester</dt>
+                <dd class="font-bold text-blue-950 text-right">Kelas 7 / Semester 2 (Genap)</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-slate-600 font-medium">Topik Utama</dt>
+                <dd class="font-bold text-blue-950 text-right">Simple Present Tense</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Tujuan Pembelajaran & Referensi -->
+          <div class="bg-amber-50/80 border-2 border-amber-300 rounded-2xl p-6 space-y-4">
+            <h3 class="font-display text-xl font-bold text-amber-950 flex items-center gap-2">
+              <span>🎯</span> Tujuan Pembelajaran Kelas 7 Semester 2
+            </h3>
+            <ul class="space-y-2.5 text-sm text-slate-800">
+              <li class="flex items-start gap-2.5">
+                <span class="bg-emerald-500 text-white font-bold w-5 h-5 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5">1</span>
+                <span>Mengidentifikasi fungsi <strong>Simple Present Tense</strong> untuk menyatakan <em>daily habits</em> (kebiasaan), <em>routines</em> (rutinitas), dan <em>facts</em> (fakta umum).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="bg-emerald-500 text-white font-bold w-5 h-5 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5">2</span>
+                <span>Menerapkan rumus kalimat <strong>Affirmative (+)</strong>, <strong>Negative (-)</strong>, dan <strong>Interrogative (?)</strong> serta pilihan <strong>do / does</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="bg-emerald-500 text-white font-bold w-5 h-5 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5">3</span>
+                <span>Menggunakan aturan ejaan <strong>-s / -es</strong> pada subjek <em>he / she / it</em> dan mengembalikan kata kerja ke bentuk dasar setelah <strong>does / doesn't</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="bg-emerald-500 text-white font-bold w-5 h-5 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5">4</span>
+                <span>Menggunakan <em>time expressions</em> (<em>always, usually, often, sometimes, never</em>) secara tepat dalam konteks sehari-hari.</span>
+              </li>
+            </ul>
+
+            <div class="pt-3 border-t border-amber-300/80 text-xs text-amber-950">
+              <strong>Referensi Infografik:</strong> British Council LearnEnglish • Cambridge English Grammar
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3 justify-end">
+          <button onclick="navigateTo('materi')" class="btn-tactile px-6 py-3.5 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white font-display font-bold text-base shadow cursor-pointer">
+            Lanjut ke Materi Simple Present Tense →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. HALAMAN MATERI (SESUAI INFOGRAFIK LENGKAP)            -->
+    <!-- ========================================================= -->
+    <section id="page-materi" class="page-section hidden space-y-6 animate-pop">
+      <!-- Header Materi -->
+      <div class="bg-gradient-to-r from-blue-900 via-blue-800 to-sky-700 text-white rounded-3xl p-6 sm:p-8 card-pop border-4 border-amber-400">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-2">
+            <span class="inline-block bg-amber-400 text-blue-950 font-extrabold text-xs px-3 py-1 rounded-full">
+              Materi Lengkap Sesuai Infografik
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold">
+              SIMPLE PRESENT TENSE
+            </h2>
+            <p class="text-amber-200 font-bold text-base sm:text-lg">
+              Kebiasaan • Rutinitas • Fakta umum — <span class="text-white">Let's learn Simple Present Tense!</span>
+            </p>
+          </div>
+          <button
+            onclick="speakEnglish('Let us learn Simple Present Tense. We use it for daily habits, routines, and general facts.')"
+            class="btn-tactile bg-amber-400 hover:bg-amber-300 text-blue-950 font-bold px-4 py-3 rounded-2xl shadow cursor-pointer text-sm"
+          >
+            🔊 Dengarkan Pengantar
+          </button>
+        </div>
+      </div>
+
+      <!-- Bagian A: 3 Fungsi Utama (Daily habits, Routines, Facts) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Daily Habits -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 card-pop border-t-8 border-blue-600 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-blue-100 text-blue-800 font-extrabold text-xs px-3 py-1 rounded-full">FUNGSI 1</span>
+              <span class="text-2xl">🎒</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-blue-950">Daily habits</h3>
+            <p class="text-xs font-semibold text-slate-500 mb-3">Kebiasaan sehari-hari</p>
+            <div class="bg-amber-100/90 border-2 border-amber-300 rounded-2xl p-4">
+              <p class="font-bold text-lg text-slate-900">
+                "I <span class="text-rose-600 underline decoration-2">walk</span> to school."
+              </p>
+              <p class="text-xs text-slate-600 mt-1">Artinya: Saya berjalan kaki ke sekolah.</p>
+            </div>
+          </div>
+          <button onclick="speakEnglish('I walk to school.')" class="btn-tactile mt-4 w-full py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold text-xs cursor-pointer">
+            🔊 Putar Suara: "I walk to school."
+          </button>
+        </div>
+
+        <!-- Routines -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 card-pop border-t-8 border-emerald-600 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-emerald-100 text-emerald-800 font-extrabold text-xs px-3 py-1 rounded-full">FUNGSI 2</span>
+              <span class="text-2xl">📚</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-blue-950">Routines</h3>
+            <p class="text-xs font-semibold text-slate-500 mb-3">Rutinitas / kegiatan berulang</p>
+            <div class="bg-amber-100/90 border-2 border-amber-300 rounded-2xl p-4">
+              <p class="font-bold text-lg text-slate-900">
+                "She <span class="text-rose-600 underline decoration-2">studies</span> every day."
+              </p>
+              <p class="text-xs text-slate-600 mt-1">Artinya: Dia belajar setiap hari.</p>
+            </div>
+          </div>
+          <button onclick="speakEnglish('She studies every day.')" class="btn-tactile mt-4 w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold text-xs cursor-pointer">
+            🔊 Putar Suara: "She studies every day."
+          </button>
+        </div>
+
+        <!-- Facts -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 card-pop border-t-8 border-amber-500 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-amber-100 text-amber-900 font-extrabold text-xs px-3 py-1 rounded-full">FUNGSI 3</span>
+              <span class="text-2xl">🌅</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-blue-950">Facts</h3>
+            <p class="text-xs font-semibold text-slate-500 mb-3">Fakta umum / kebenaran</p>
+            <div class="bg-amber-100/90 border-2 border-amber-300 rounded-2xl p-4">
+              <p class="font-bold text-lg text-slate-900">
+                "The sun <span class="text-rose-600 underline decoration-2">rises</span> in the east."
+              </p>
+              <p class="text-xs text-slate-600 mt-1">Artinya: Matahari terbit di sebelah timur.</p>
+            </div>
+          </div>
+          <button onclick="speakEnglish('The sun rises in the east.')" class="btn-tactile mt-4 w-full py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 font-bold text-xs cursor-pointer">
+            🔊 Putar Suara: "The sun rises in the east."
+          </button>
+        </div>
+      </div>
+
+      <!-- Bagian B: Time Expressions Interaktif -->
+      <div class="bg-gradient-to-r from-blue-950 to-blue-900 text-white rounded-3xl p-6 card-pop border-2 border-blue-400/40">
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <span class="text-2xl">🕒</span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-amber-300">
+            Time Expressions (Keterangan Waktu / Frekuensi)
+          </h3>
+        </div>
+        <p class="text-sm text-blue-100 mb-4">
+          Klik salah satu kata keterangan waktu di bawah untuk melihat arti dan contoh kalimatnya:
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-4">
+          <button onclick="selectTimeExpr('always')" data-te="always" class="te-btn btn-tactile py-3 px-4 rounded-2xl bg-amber-400 text-blue-950 font-extrabold text-sm sm:text-base shadow cursor-pointer">
+            always
+          </button>
+          <button onclick="selectTimeExpr('usually')" data-te="usually" class="te-btn btn-tactile py-3 px-4 rounded-2xl bg-blue-800 hover:bg-blue-700 text-white font-extrabold text-sm sm:text-base shadow cursor-pointer">
+            usually
+          </button>
+          <button onclick="selectTimeExpr('often')" data-te="often" class="te-btn btn-tactile py-3 px-4 rounded-2xl bg-blue-800 hover:bg-blue-700 text-white font-extrabold text-sm sm:text-base shadow cursor-pointer">
+            often
+          </button>
+          <button onclick="selectTimeExpr('sometimes')" data-te="sometimes" class="te-btn btn-tactile py-3 px-4 rounded-2xl bg-blue-800 hover:bg-blue-700 text-white font-extrabold text-sm sm:text-base shadow cursor-pointer">
+            sometimes
+          </button>
+          <button onclick="selectTimeExpr('never')" data-te="never" class="te-btn btn-tactile py-3 px-4 rounded-2xl bg-blue-800 hover:bg-blue-700 text-white font-extrabold text-sm sm:text-base shadow cursor-pointer col-span-2 sm:col-span-1">
+            never
+          </button>
+        </div>
+
+        <div id="time-expr-detail" class="bg-white/10 border border-white/20 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="font-bold text-amber-300 text-base" id="te-title">always (100% — Selalu)</div>
+            <p class="text-sm text-white mt-1" id="te-example">"I <strong>always</strong> wake up at 5 o'clock."</p>
+            <p class="text-xs text-blue-200 mt-0.5" id="te-meaning">Saya selalu bangun jam 5 pagi.</p>
+          </div>
+          <button id="te-speak-btn" onclick="speakEnglish('I always wake up at 5 o clock.')" class="btn-tactile bg-amber-400 hover:bg-amber-300 text-blue-950 font-bold text-xs px-4 py-2.5 rounded-xl cursor-pointer">
+            🔊 Dengar Contoh
+          </button>
+        </div>
+      </div>
+
+      <!-- Bagian C: Rumus & Contoh (+) Affirmative, (-) Negative, (?) Interrogative -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- (+) Affirmative -->
+        <div class="bg-white rounded-3xl overflow-hidden card-pop border-2 border-emerald-500 flex flex-col">
+          <div class="bg-emerald-600 text-white px-5 py-3.5 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-white text-emerald-700 font-extrabold flex items-center justify-center">+</span>
+            <h3 class="font-display text-lg font-bold">(+) Affirmative</h3>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <p class="text-xs font-bold uppercase text-emerald-700 mb-1">Rumus</p>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 font-bold text-slate-900 text-sm">
+                Subject + Verb 1 (s/es) + Object
+              </div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2.5">
+              <p class="text-xs font-extrabold uppercase text-amber-900">Examples:</p>
+              <div class="flex items-center justify-between gap-2 text-sm">
+                <span>• They <strong class="text-emerald-700">play</strong> football.</span>
+                <button onclick="speakEnglish('They play football.')" class="text-xs bg-white border px-2 py-1 rounded-lg hover:bg-amber-100 cursor-pointer">🔊</button>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-sm">
+                <span>• He <strong class="text-rose-600">plays</strong> football.</span>
+                <button onclick="speakEnglish('He plays football.')" class="text-xs bg-white border px-2 py-1 rounded-lg hover:bg-amber-100 cursor-pointer">🔊</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- (-) Negative -->
+        <div class="bg-white rounded-3xl overflow-hidden card-pop border-2 border-rose-500 flex flex-col">
+          <div class="bg-rose-600 text-white px-5 py-3.5 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-white text-rose-700 font-extrabold flex items-center justify-center">−</span>
+            <h3 class="font-display text-lg font-bold">(−) Negative</h3>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <p class="text-xs font-bold uppercase text-rose-700 mb-1">Rumus</p>
+              <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 font-bold text-slate-900 text-sm">
+                Subject + do/does not + Verb 1
+              </div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2.5">
+              <p class="text-xs font-extrabold uppercase text-amber-900">Examples:</p>
+              <div class="flex items-center justify-between gap-2 text-sm">
+                <span>• I <strong class="text-rose-600">don't drink</strong> coffee.</span>
+                <button onclick="speakEnglish('I do not drink coffee.')" class="text-xs bg-white border px-2 py-1 rounded-lg hover:bg-amber-100 cursor-pointer">🔊</button>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-sm">
+                <span>• She <strong class="text-rose-600">doesn't drink</strong> coffee.</span>
+                <button onclick="speakEnglish('She does not drink coffee.')" class="text-xs bg-white border px-2 py-1 rounded-lg hover:bg-amber-100 cursor-pointer">🔊</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- (?) Interrogative -->
+        <div class="bg-white rounded-3xl overflow-hidden card-pop border-2 border-purple-600 flex flex-col">
+          <div class="bg-purple-700 text-white px-5 py-3.5 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-white text-purple-700 font-extrabold flex items-center justify-center">?</span>
+            <h3 class="font-display text-lg font-bold">(?) Interrogative</h3>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <p class="text-xs font-bold uppercase text-purple-700 mb-1">Rumus</p>
+              <div class="bg-purple-50 border border-purple-200 rounded-xl p-3 font-bold text-slate-900 text-sm">
+                Do/Does + Subject + Verb 1?
+              </div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2.5">
+              <p class="text-xs font-extrabold uppercase text-amber-900">Examples:</p>
+              <div class="flex items-center justify-between gap-2 text-sm">
+                <span>• <strong class="text-purple-700">Do</strong> you like English?</span>
+                <button onclick="speakEnglish('Do you like English?')" class="text-xs bg-white border px-2 py-1 rounded-lg hover:bg-amber-100 cursor-pointer">🔊</button>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-sm">
+                <span>• <strong class="text-purple-700">Does</strong> he like English?</span>
+                <button onclick="speakEnglish('Does he like English?')" class="text-xs bg-white border px-2 py-1 rounded-lg hover:bg-amber-100 cursor-pointer">🔊</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian D: Spelling Guide (-s / -es) & Catatan Penting (!) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Spelling Guide HE/SHE/IT -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 card-pop border-2 border-amber-400 relative">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-blue-950">
+              HE / SHE / IT → add <span class="text-rose-600">-s / -es</span>
+            </h3>
+            <span class="bg-amber-100 text-amber-900 font-bold text-xs px-3 py-1 rounded-full">
+              Spelling Guide
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex items-center justify-between">
+              <div>
+                <span class="font-bold text-slate-800">play</span>
+                <span class="mx-2 text-amber-700 font-bold">→</span>
+                <span class="font-extrabold text-rose-600">plays</span>
+                <p class="text-[11px] text-slate-600 mt-0.5">Vokal + y → tambah -s</p>
+              </div>
+              <button onclick="speakEnglish('play, plays')" class="text-xs bg-white border px-2.5 py-1.5 rounded-xl hover:bg-amber-100 cursor-pointer">🔊</button>
+            </div>
+
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex items-center justify-between">
+              <div>
+                <span class="font-bold text-slate-800">watch</span>
+                <span class="mx-2 text-amber-700 font-bold">→</span>
+                <span class="font-extrabold text-rose-600">watches</span>
+                <p class="text-[11px] text-slate-600 mt-0.5">Akhiran -ch → tambah -es</p>
+              </div>
+              <button onclick="speakEnglish('watch, watches')" class="text-xs bg-white border px-2.5 py-1.5 rounded-xl hover:bg-amber-100 cursor-pointer">🔊</button>
+            </div>
+
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex items-center justify-between">
+              <div>
+                <span class="font-bold text-slate-800">study</span>
+                <span class="mx-2 text-amber-700 font-bold">→</span>
+                <span class="font-extrabold text-rose-600">studies</span>
+                <p class="text-[11px] text-slate-600 mt-0.5">Konsonan + y → ubah y jadi -ies</p>
+              </div>
+              <button onclick="speakEnglish('study, studies')" class="text-xs bg-white border px-2.5 py-1.5 rounded-xl hover:bg-amber-100 cursor-pointer">🔊</button>
+            </div>
+
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex items-center justify-between">
+              <div>
+                <span class="font-bold text-slate-800">go</span>
+                <span class="mx-2 text-amber-700 font-bold">→</span>
+                <span class="font-extrabold text-rose-600">goes</span>
+                <p class="text-[11px] text-slate-600 mt-0.5">Akhiran -o → tambah -es</p>
+              </div>
+              <button onclick="speakEnglish('go, goes')" class="text-xs bg-white border px-2.5 py-1.5 rounded-xl hover:bg-amber-100 cursor-pointer">🔊</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-blue-50 border border-blue-200 rounded-2xl p-3.5 text-xs text-slate-700">
+            <p>
+              <strong>Aturan tambahan:</strong> Kata kerja berakhiran <em>-ch, -o, -sh, -x, -ss</em> mendapat <strong>-es</strong> (contoh: <em>wash → washes, fix → fixes, miss → misses</em>). Konsonan + <em>y</em> menjadi <strong>-ies</strong> (<em>cry → cries</em>).
+            </p>
+            <div class="sticky-note-yellow px-3.5 py-2 rounded-xl text-amber-950 font-display font-bold text-sm shrink-0">
+              Don't forget the -s!
+            </div>
+          </div>
+        </div>
+
+        <!-- Catatan Penting (!) Setelah DOES / DOESN'T -->
+        <div class="lg:col-span-5 bg-rose-50 rounded-3xl p-6 card-pop border-2 border-rose-400 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="inline-flex items-center gap-2 bg-rose-600 text-white font-extrabold text-xs px-3.5 py-1 rounded-full mb-3">
+              <span>⚠️ PENTING!</span>
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-rose-950">
+              Setelah <span class="text-rose-600">DOES / DOESN'T</span>, verb kembali ke bentuk dasar!
+            </h3>
+            <p class="text-sm text-slate-700 mt-2">
+              Karena tanda <em>-s/-es</em> sudah dipakai pada <strong>does</strong> atau <strong>doesn't</strong>, kata kerja utamanya kembali menjadi <strong>Verb 1 (bentuk dasar)</strong>.
+            </p>
+          </div>
+
+          <div class="bg-white border-2 border-rose-200 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2 bg-emerald-50 border border-emerald-300 rounded-xl p-3">
+              <div>
+                <span class="text-xs font-extrabold text-emerald-700 block">BENAR ✓</span>
+                <span class="font-bold text-base text-slate-900">Does she <span class="text-emerald-700 underline">study</span>?</span>
+              </div>
+              <button onclick="speakEnglish('Does she study?')" class="text-xs bg-white border px-2.5 py-1.5 rounded-xl hover:bg-emerald-100 cursor-pointer">🔊</button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 bg-rose-100/70 border border-rose-300 rounded-xl p-3">
+              <div>
+                <span class="text-xs font-extrabold text-rose-700 block">SALAH ✕ (bukan studies)</span>
+                <span class="font-bold text-base text-rose-800 line-through">Does she studies?</span>
+              </div>
+              <span class="text-xl font-extrabold text-rose-600">✕</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian E: Kotak "Ingat: pilih do / does" -->
+      <div class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white rounded-3xl p-6 card-pop border-2 border-amber-300">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <span class="text-3xl shrink-0">💡</span>
+            <div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-amber-300">
+                Ingat: pilih <span class="underline">do</span> untuk I/you/we/they; pilih <span class="underline">does</span> untuk he/she/it.
+              </h3>
+              <p class="text-sm text-blue-100 mt-1">
+                Gunakan kunci ini saat membuat kalimat negatif (<em>don't / doesn't</em>) dan kalimat tanya (<em>Do ...? / Does ...?</em>).
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <span class="bg-amber-400 text-blue-950 font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-xl">
+              DO → I / you / we / they
+            </span>
+            <span class="bg-emerald-400 text-blue-950 font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-xl">
+              DOES → he / she / it
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-end gap-3">
+        <button onclick="navigateTo('game')" class="btn-tactile px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-base shadow cursor-pointer">
+          Main Game Edukasi (1P & 2P PID) →
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. HALAMAN GAME EDUKASI (1 PLAYER & 2 PLAYER PADA 1 PID)  -->
+    <!-- ========================================================= -->
+    <section id="page-game" class="page-section hidden space-y-6 animate-pop">
+      <!-- Panel Kontrol Mode Pemain & Jenis Game -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 card-pop border-2 border-blue-200 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="inline-block bg-purple-100 text-purple-800 font-bold text-xs px-3 py-1 rounded-full mb-1">
+              Interaktif Layar Kelas / PID
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-blue-950">
+              Game Edukasi Simple Present Tense
+            </h2>
+            <p class="text-sm text-slate-600">
+              Bisa dimainkan <strong>1 Player</strong> maupun <strong>2 Player sekaligus pada 1 layar PID</strong>!
+            </p>
+          </div>
+
+          <!-- Toggle 1 Player / 2 Player -->
+          <div class="bg-slate-100 p-1.5 rounded-2xl flex items-center gap-1.5 border border-slate-200">
+            <button
+              id="mode-1p-btn"
+              onclick="setPlayerMode(1)"
+              class="btn-tactile px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-blue-700 text-white shadow cursor-pointer"
+            >
+              👤 1 Player
+            </button>
+            <button
+              id="mode-2p-btn"
+              onclick="setPlayerMode(2)"
+              class="btn-tactile px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-slate-700 hover:bg-white cursor-pointer"
+            >
+              👥 2 Player (1 Layar PID)
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Pilihan Jenis Permainan -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button
+            id="game-tab-speed"
+            onclick="selectGameType('speed')"
+            class="game-tab-btn btn-tactile p-4 rounded-2xl border-2 border-amber-400 bg-amber-50 text-left shadow-sm cursor-pointer"
+          >
+            <div class="font-display font-bold text-base sm:text-lg text-amber-950 flex items-center gap-2">
+              <span>⚡</span> 1. Adu Cepat (Speed Quiz)
+            </div>
+            <p class="text-xs text-slate-600 mt-1">
+              Jawab cepat rumus, do/does, dan aturan Simple Present Tense sebelum waktu habis!
+            </p>
+          </button>
+
+          <button
+            id="game-tab-verb"
+            onclick="selectGameType('verb')"
+            class="game-tab-btn btn-tactile p-4 rounded-2xl border-2 border-slate-200 bg-white text-left shadow-sm cursor-pointer"
+          >
+            <div class="font-display font-bold text-base sm:text-lg text-blue-950 flex items-center gap-2">
+              <span>🔤</span> 2. Pilihan Verb yang Sesuai
+            </div>
+            <p class="text-xs text-slate-600 mt-1">
+              Pilih <em>play/plays, study/studies, watch/watches, go/goes</em> atau bentuk dasar setelah <em>does/doesn't</em>.
+            </p>
+          </button>
+
+          <button
+            id="game-tab-puzzle"
+            onclick="selectGameType('puzzle')"
+            class="game-tab-btn btn-tactile p-4 rounded-2xl border-2 border-slate-200 bg-white text-left shadow-sm cursor-pointer"
+          >
+            <div class="font-display font-bold text-base sm:text-lg text-blue-950 flex items-center gap-2">
+              <span>🧩</span> 3. Susun Puzzle Kalimat
+            </div>
+            <p class="text-xs text-slate-600 mt-1">
+              Susun potongan kata acak menjadi kalimat Simple Present Tense yang tepat.
+            </p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Papan Skor Player 1 & Player 2 (Responsif untuk 1P dan 2P) -->
+      <div id="game-scoreboard" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Player 1 -->
+        <div id="p1-card" class="bg-gradient-to-r from-blue-700 to-blue-600 text-white rounded-2xl p-4 sm:p-5 card-pop border-4 border-amber-300 flex items-center justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="bg-amber-300 text-blue-950 font-extrabold text-xs px-2.5 py-0.5 rounded-full">PLAYER 1</span>
+              <span id="p1-turn-badge" class="text-xs font-bold bg-white/20 px-2 py-0.5 rounded-full">Aktif</span>
+            </div>
+            <div id="p1-name" class="font-display text-lg sm:text-xl font-bold mt-1">Siswa 1</div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs uppercase text-blue-100 font-bold">Skor</div>
+            <div id="p1-score" class="font-display text-3xl sm:text-4xl font-bold text-amber-300">0</div>
+          </div>
+        </div>
+
+        <!-- Player 2 (Ditampilkan saat mode 2 Player) -->
+        <div id="p2-card" class="hidden bg-gradient-to-r from-emerald-700 to-teal-600 text-white rounded-2xl p-4 sm:p-5 card-pop border-4 border-transparent flex items-center justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="bg-white text-emerald-900 font-extrabold text-xs px-2.5 py-0.5 rounded-full">PLAYER 2</span>
+              <span id="p2-turn-badge" class="hidden text-xs font-bold bg-amber-300 text-emerald-950 px-2 py-0.5 rounded-full">Giliran P2</span>
+            </div>
+            <div class="font-display text-lg sm:text-xl font-bold mt-1">Penantang PID (P2)</div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs uppercase text-emerald-100 font-bold">Skor</div>
+            <div id="p2-score" class="font-display text-3xl sm:text-4xl font-bold text-amber-300">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Area Arena Permainan Aktif -->
+      <div id="game-arena" class="bg-white rounded-3xl p-6 sm:p-8 card-pop border-2 border-blue-200 min-h-[340px]">
+        <!-- Diisi secara dinamis oleh JavaScript sesuai game aktif -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. HALAMAN SOAL LATIHAN (10 PG + 5 ISIAN SINGKAT)         -->
+    <!-- ========================================================= -->
+    <section id="page-latihan" class="page-section hidden space-y-6 animate-pop">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 card-pop border-2 border-blue-200">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
+          <div>
+            <span class="inline-block bg-emerald-100 text-emerald-800 font-bold text-xs px-3 py-1 rounded-full mb-1">
+              Evaluasi Pemahaman • Total 15 Soal
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-blue-950">
+              Soal Latihan Simple Present Tense
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Kerjakan <strong>10 Soal Pilihan Ganda</strong> dan <strong>5 Soal Isian Singkat</strong>. Nilai akan dihitung otomatis dan disimpan ke progres kamu!
+            </p>
+          </div>
+          <div id="latihan-score-badge" class="bg-blue-900 text-white rounded-2xl px-5 py-3 text-center shadow">
+            <div class="text-xs uppercase tracking-wider text-amber-300 font-bold">Nilai Terakhir</div>
+            <div id="latihan-score-display" class="font-display text-2xl font-bold">Belum Dikerjakan</div>
+          </div>
+        </div>
+
+        <!-- Bagian I: 10 Soal Pilihan Ganda -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="bg-blue-700 text-white font-display font-bold px-3.5 py-1 rounded-xl text-sm">BAGIAN I</span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-blue-950">
+              Pilihan Ganda (10 Soal)
+            </h3>
+          </div>
+          <div id="pg-questions-container" class="space-y-4"></div>
+        </div>
+
+        <!-- Bagian II: 5 Soal Isian Singkat -->
+        <div class="space-y-4 mt-10 pt-8 border-t-2 border-dashed border-slate-200">
+          <div class="flex items-center gap-2">
+            <span class="bg-amber-400 text-blue-950 font-display font-bold px-3.5 py-1 rounded-xl text-sm">BAGIAN II</span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-blue-950">
+              Isian Singkat (5 Soal)
+            </h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Ketik jawaban bahasa Inggris yang tepat (contoh: <em>studies, don't, doesn't, Do, walk</em>).
+          </p>
+          <div id="isian-questions-container" class="space-y-4"></div>
+        </div>
+
+        <!-- Tombol Submit & Reset Latihan -->
+        <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+          <button
+            type="button"
+            onclick="resetLatihanForm()"
+            class="btn-tactile px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm cursor-pointer"
+          >
+            🔄 Ulangi / Kosongkan Jawaban
+          </button>
+
+          <button
+            type="button"
+            onclick="submitLatihan()"
+            class="btn-tactile px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-display font-bold text-lg shadow-lg cursor-pointer"
+          >
+            ✅ Periksa & Simpan Nilai Latihan
+          </button>
+        </div>
+
+        <!-- Kotak Hasil & Pembahasan -->
+        <div id="latihan-summary-box" class="hidden mt-6 bg-gradient-to-br from-blue-50 to-emerald-50 border-2 border-emerald-400 rounded-3xl p-6 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h4 class="font-display text-2xl font-bold text-blue-950" id="latihan-result-title">Hasil Latihan Kamu</h4>
+              <p class="text-sm text-slate-700 mt-1" id="latihan-result-desc"></p>
+            </div>
+            <div class="bg-white border-2 border-emerald-500 rounded-2xl px-6 py-3 text-center shadow-sm">
+              <div class="text-xs font-bold uppercase text-slate-500">Skor Akhir</div>
+              <div class="font-display text-3xl font-bold text-emerald-700" id="latihan-final-score">0 / 100</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 6. HALAMAN REFLEKSI & REKAP HASIL BELAJAR                 -->
+    <!-- ========================================================= -->
+    <section id="page-refleksi" class="page-section hidden space-y-6 animate-pop">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 card-pop border-2 border-blue-200 print-area">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
+          <div>
+            <span class="inline-block bg-purple-100 text-purple-800 font-bold text-xs px-3 py-1 rounded-full mb-1">
+              Refleksi Diri & Rekap Progres
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-blue-950">
+              Refleksi Pembelajaran Simple Present Tense
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Ceritakan pengalaman belajarmu tentang kebiasaan, rutinitas, fakta umum, do/does, serta aturan -s/-es!
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="btn-tactile no-print px-4 py-2.5 rounded-2xl bg-blue-100 hover:bg-blue-200 text-blue-950 font-bold text-xs sm:text-sm cursor-pointer"
+          >
+            🖨️ Cetak / Simpan PDF Rekap
+          </button>
+        </div>
+
+        <form id="refleksi-form" onsubmit="saveReflection(event)" class="space-y-6">
+          <!-- Tingkat Pemahaman (Skala 1-5) -->
+          <div class="bg-amber-50/80 border-2 border-amber-300 rounded-2xl p-5">
+            <label class="block font-display font-bold text-base sm:text-lg text-amber-950 mb-2">
+              1. Seberapa paham kamu dengan materi Simple Present Tense hari ini?
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-3">
+              <button type="button" onclick="setMoodRating(1)" data-mood="1" class="mood-btn p-3 rounded-xl border-2 border-slate-200 bg-white font-bold text-xs sm:text-sm hover:border-amber-400 cursor-pointer">
+                😟 1 - Masih Bingung
+              </button>
+              <button type="button" onclick="setMoodRating(2)" data-mood="2" class="mood-btn p-3 rounded-xl border-2 border-slate-200 bg-white font-bold text-xs sm:text-sm hover:border-amber-400 cursor-pointer">
+                🙂 2 - Cukup Paham
+              </button>
+              <button type="button" onclick="setMoodRating(3)" data-mood="3" class="mood-btn p-3 rounded-xl border-2 border-slate-200 bg-white font-bold text-xs sm:text-sm hover:border-amber-400 cursor-pointer">
+                😊 3 - Lumayan Jelas
+              </button>
+              <button type="button" onclick="setMoodRating(4)" data-mood="4" class="mood-btn p-3 rounded-xl border-2 border-slate-200 bg-white font-bold text-xs sm:text-sm hover:border-amber-400 cursor-pointer">
+                😄 4 - Sangat Paham
+              </button>
+              <button type="button" onclick="setMoodRating(5)" data-mood="5" class="mood-btn p-3 rounded-xl border-2 border-slate-200 bg-white font-bold text-xs sm:text-sm hover:border-amber-400 cursor-pointer col-span-2 sm:col-span-1">
+                🤩 5 - Super Mantap!
+              </button>
+            </div>
+          </div>
+
+          <!-- Pertanyaan Refleksi Terarah -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label for="refl-aturan" class="block text-sm font-bold text-slate-800 mb-1.5">
+                2. Apa perbedaan utama penggunaan <em>do/does</em> dan aturan kata kerja setelah <em>does/doesn't</em>?
+              </label>
+              <textarea
+                id="refl-aturan"
+                rows="3"
+                required
+                placeholder="Contoh: Do untuk I/you/we/they, does untuk he/she/it. Setelah does/doesn't kata kerja kembali ke bentuk dasar (contoh: Does she study?, bukan studies)."
+                class="w-full p-3.5 rounded-2xl border-2 border-slate-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 outline-none text-sm"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="refl-kalimat" class="block text-sm font-bold text-slate-800 mb-1.5">
+                3. Tuliskan 1 kalimat Simple Present Tense tentang kebiasaan/rutinitas/faktamu sendiri!
+              </label>
+              <textarea
+                id="refl-kalimat"
+                rows="3"
+                required
+                placeholder="Contoh: I usually read an English book every evening. / He plays football on Sundays."
+                class="w-full p-3.5 rounded-2xl border-2 border-slate-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 outline-none text-sm"
+              ></textarea>
+            </div>
+          </div>
+
+          <div>
+            <label for="refl-tantangan" class="block text-sm font-bold text-slate-800 mb-1.5">
+              4. Bagian mana yang paling menantang (spelling -s/-es, time expressions, game, atau soal) dan rencana belajarmu berikutnya?
+            </label>
+            <textarea
+              id="refl-tantangan"
+              rows="2"
+              required
+              placeholder="Contoh: Mengingat perubahan y menjadi -ies (study -> studies). Saya akan berlatih membaca dan menyusun kalimat setiap hari."
+              class="w-full p-3.5 rounded-2xl border-2 border-slate-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 outline-none text-sm"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 no-print">
+            <span id="refleksi-status-text" class="text-xs sm:text-sm font-semibold text-slate-500">
+              Belum disimpan ke progres siswa.
+            </span>
+            <button
+              type="submit"
+              class="btn-tactile px-6 py-3.5 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white font-display font-bold text-base shadow cursor-pointer"
+            >
+              💾 Simpan Refleksi Siswa
+            </button>
+          </div>
+        </form>
+
+        <!-- Rekap Lengkap Hasil Belajar Siswa -->
+        <div id="rekap-lengkap-box" class="mt-8 pt-6 border-t-2 border-blue-100 bg-blue-50/70 rounded-3xl p-5 sm:p-6">
+          <h3 class="font-display text-xl font-bold text-blue-950 mb-4 flex items-center gap-2">
+            <span>📋</span> Rekap Progres Belajar Siswa
+          </h3>
+          <div id="rekap-content" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+            <!-- Diisi oleh JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-950 text-blue-200 py-5 px-4 text-center text-xs sm:text-sm border-t-4 border-amber-400 no-print">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span><strong>MPI Bahasa Inggris Kelas 7 Semester 1</strong> • Simple Present Tense</span>
+      <span>Guru: <strong>Nova Nasako</strong> — SMPN 1 Kelumpang Barat</span>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       DATA MATERI, GAME EDUKASI, SOAL LATIHAN & MANAJEMEN STATE LOKAL
+       ===================================================================== */
+
+    const STORAGE_KEY = 'mpi_simple_present_ns_s2_v1';
+
+    // Data keterangan waktu sesuai infografik
+    const TIME_EXPRESSIONS_DATA = {
+      always: {
+        title: 'always (Selalu — 100%)',
+        example: 'I always walk to school in the morning.',
+        meaning: 'Saya selalu berjalan kaki ke sekolah di pagi hari.'
+      },
+      usually: {
+        title: 'usually (Biasanya)',
+        example: 'She usually studies English after dinner.',
+        meaning: 'Dia biasanya belajar bahasa Inggris setelah makan malam.'
+      },
+      often: {
+        title: 'often (Sering)',
+        example: 'They often play football at the field.',
+        meaning: 'Mereka sering bermain sepak bola di lapangan.'
+      },
+      sometimes: {
+        title: 'sometimes (Kadang-kadang)',
+        example: 'He sometimes drinks tea in the afternoon.',
+        meaning: 'Dia kadang-kadang minum teh di sore hari.'
+      },
+      never: {
+        title: 'never (Tidak pernah — 0%)',
+        example: 'I never drink coffee before sleep.',
+        meaning: 'Saya tidak pernah minum kopi sebelum tidur.'
+      }
+    };
+
+    // Bank soal Game 1: Adu Cepat (Speed Quiz)
+    const SPEED_QUIZ_BANK = [
+      {
+        q: "Simple Present Tense digunakan untuk menyatakan...",
+        options: [
+          "Kebiasaan, rutinitas, dan fakta umum",
+          "Kejadian yang sudah selesai kemarin",
+          "Rencana liburan tahun depan",
+          "Sedang berlangsung detik ini saja"
+        ],
+        answer: 0,
+        explain: "Sesuai infografik: Simple Present Tense untuk daily habits, routines, dan facts."
+      },
+      {
+        q: "Rumus kalimat (+) Affirmative Simple Present Tense adalah...",
+        options: [
+          "Subject + Verb 1 (s/es) + Object",
+          "Subject + was/were + Verb-ing",
+          "Subject + did + Verb 1",
+          "Subject + will + Verb 1"
+        ],
+        answer: 0,
+        explain: "(+) Affirmative: Subject + Verb 1 (s/es) + Object."
+      },
+      {
+        q: "Pilih pasangan yang tepat: 'Ingat: pilih do untuk ...'",
+        options: [
+          "I / you / we / they",
+          "he / she / it saja",
+          "nama orang tunggal saja",
+          "the sun saja"
+        ],
+        answer: 0,
+        explain: "Pilih 'do' untuk I/you/we/they; pilih 'does' untuk he/she/it."
+      },
+      {
+        q: "Kalimat tanya (?) yang benar adalah...",
+        options: [
+          "Does he like English?",
+          "Does he likes English?",
+          "Do she like English?",
+          "Is he like English?"
+        ],
+        answer: 0,
+        explain: "Rumus (?): Do/Does + Subject + Verb 1? Setelah does kembali ke bentuk dasar (like)."
+      },
+      {
+        q: "Kalimat negatif (-) yang benar untuk subjek 'I' adalah...",
+        options: [
+          "I don't drink coffee.",
+          "I doesn't drink coffee.",
+          "I don't drinks coffee.",
+          "I not drink coffee."
+        ],
+        answer: 0,
+        explain: "Subjek 'I' memakai 'do not / don't' + Verb 1 (drink)."
+      },
+      {
+        q: "Fakta umum yang tepat pada infografik adalah...",
+        options: [
+          "The sun rises in the east.",
+          "The sun rise in the east.",
+          "The sun rising in the east.",
+          "The sun rose in the east."
+        ],
+        answer: 0,
+        explain: "The sun (it) -> rises (pakai -s)."
+      }
+    ];
+
+    // Bank soal Game 2: Pilihan Verb yang Sesuai (Verb Match)
+    const VERB_MATCH_BANK = [
+      {
+        sentence: "Daily habits: I _____ to school.",
+        choices: ["walk", "walks", "walking", "walked"],
+        answer: "walk",
+        explain: "Subjek 'I' menggunakan Verb 1 tanpa -s/-es: walk."
+      },
+      {
+        sentence: "Routines: She _____ every day.",
+        choices: ["study", "studies", "studys", "studying"],
+        answer: "studies",
+        explain: "She (he/she/it) + study (konsonan + y -> -ies) = studies."
+      },
+      {
+        sentence: "Facts: The sun _____ in the east.",
+        choices: ["rise", "rises", "risen", "rising"],
+        answer: "rises",
+        explain: "The sun termasuk subjek tunggal (it) -> rises."
+      },
+      {
+        sentence: "(+) They _____ football every Sunday.",
+        choices: ["play", "plays", "playing", "played"],
+        answer: "play",
+        explain: "Subjek 'They' memakai bentuk dasar: play."
+      },
+      {
+        sentence: "(+) He _____ football in the afternoon.",
+        choices: ["play", "plays", "playes", "playing"],
+        answer: "plays",
+        explain: "Subjek 'He' mendapat akhiran -s: plays."
+      },
+      {
+        sentence: "(?) Does she _____ English? (Penting!)",
+        choices: ["study", "studies", "studying", "studied"],
+        answer: "study",
+        explain: "Penting! Setelah DOES / DOESN'T, verb kembali ke bentuk dasar: study (bukan studies)."
+      },
+      {
+        sentence: "(-) She doesn't _____ coffee.",
+        choices: ["drink", "drinks", "drinking", "drank"],
+        answer: "drink",
+        explain: "Setelah doesn't, kata kerja kembali ke bentuk dasar: drink."
+      },
+      {
+        sentence: "Spelling guide: He _____ TV every night.",
+        choices: ["watch", "watches", "watchs", "watching"],
+        answer: "watches",
+        explain: "Akhiran -ch pada 'watch' ditambah -es -> watches."
+      },
+      {
+        sentence: "Spelling guide: She _____ to market.",
+        choices: ["go", "goes", "gos", "going"],
+        answer: "goes",
+        explain: "Akhiran -o pada 'go' ditambah -es -> goes."
+      }
+    ];
+
+    // Bank soal Game 3: Susun Puzzle Kalimat (Sentence Puzzle)
+    const PUZZLE_BANK = [
+      {
+        hint: "Kebiasaan harian (Daily habit)",
+        words: ["I", "walk", "to", "school."],
+        correct: "I walk to school."
+      },
+      {
+        hint: "Rutinitas (Routine)",
+        words: ["She", "studies", "every", "day."],
+        correct: "She studies every day."
+      },
+      {
+        hint: "Fakta umum (Fact)",
+        words: ["The", "sun", "rises", "in", "the", "east."],
+        correct: "The sun rises in the east."
+      },
+      {
+        hint: "Kalimat (+) Affirmative",
+        words: ["He", "plays", "football."],
+        correct: "He plays football."
+      },
+      {
+        hint: "Kalimat (-) Negative",
+        words: ["I", "don't", "drink", "coffee."],
+        correct: "I don't drink coffee."
+      },
+      {
+        hint: "Kalimat (?) Interrogative (Ingat aturan setelah does!)",
+        words: ["Does", "she", "study?"],
+        correct: "Does she study?"
+      }
+    ];
+
+    // 10 Soal Pilihan Ganda (Soal Latihan Bagian I)
+    const PG_QUESTIONS = [
+      {
+        q: "Perhatikan kalimat: 'I _____ to school every morning.' Kata yang tepat adalah...",
+        options: ["walk", "walks", "walking", "walked"],
+        ans: 0,
+        exp: "Subjek 'I' menggunakan Verb 1 bentuk dasar: walk."
+      },
+      {
+        q: "Perhatikan kalimat: 'She _____ every day.' Kata yang tepat sesuai infografik adalah...",
+        options: ["study", "studys", "studies", "studyed"],
+        ans: 2,
+        exp: "Subjek 'She' + 'study' (akhiran konsonan + y) menjadi 'studies'."
+      },
+      {
+        q: "Fakta umum yang benar menurut infografik Simple Present Tense adalah...",
+        options: [
+          "The sun rise in the east.",
+          "The sun rises in the east.",
+          "The sun rising in the east.",
+          "The sun are rise in the east."
+        ],
+        ans: 1,
+        exp: "The sun (tunggal/it) menggunakan kata kerja 'rises'."
+      },
+      {
+        q: "Rumus kalimat (-) Negative Simple Present Tense adalah...",
+        options: [
+          "Subject + do/does not + Verb 1",
+          "Subject + am/is/are + not + Verb 1",
+          "Subject + do/does not + Verb-s/es",
+          "Subject + did not + Verb-ing"
+        ],
+        ans: 0,
+        exp: "Rumus (-) Negative adalah Subject + do/does not + Verb 1."
+      },
+      {
+        q: "Kalimat negatif yang tepat untuk subjek 'She' dengan kata kerja 'drink coffee' adalah...",
+        options: [
+          "She don't drink coffee.",
+          "She doesn't drinks coffee.",
+          "She doesn't drink coffee.",
+          "She not drinks coffee."
+        ],
+        ans: 2,
+        exp: "Subjek 'She' memakai 'doesn't' diikuti bentuk dasar 'drink'."
+      },
+      {
+        q: "Pilih kalimat tanya (?) Interrogative yang benar:",
+        options: [
+          "Do you like English?",
+          "Does you like English?",
+          "Do you likes English?",
+          "Are you like English?"
+        ],
+        ans: 0,
+        exp: "Subjek 'you' memakai 'Do' diikuti Verb 1 'like'."
+      },
+      {
+        q: "Catatan Penting (!): Kalimat tanya yang benar untuk subjek 'she' dan kata kerja 'study' adalah...",
+        options: [
+          "Does she studies?",
+          "Does she study?",
+          "Do she study?",
+          "Is she studies?"
+        ],
+        ans: 1,
+        exp: "Setelah DOES / DOESN'T, verb kembali ke bentuk dasar: 'Does she study?' (bukan studies)."
+      },
+      {
+        q: "Pasangan perubahan kata kerja (HE / SHE / IT -> add -s / -es) yang tepat adalah...",
+        options: [
+          "watch -> watchs",
+          "go -> gos",
+          "play -> plays",
+          "study -> studys"
+        ],
+        ans: 2,
+        exp: "Sesuai spelling guide: play -> plays, watch -> watches, study -> studies, go -> goes."
+      },
+      {
+        q: "Kata berikut yang termasuk Time Expressions pada infografik adalah...",
+        options: [
+          "yesterday, last week",
+          "always, usually, often, sometimes, never",
+          "tomorrow, next month",
+          "right now, at the moment"
+        ],
+        ans: 1,
+        exp: "Time expressions pada infografik: always, usually, often, sometimes, never."
+      },
+      {
+        q: "Aturan 'Ingat' pada infografik menyatakan bahwa...",
+        options: [
+          "Pilih 'do' untuk he/she/it; pilih 'does' untuk I/you/we/they",
+          "Pilih 'do' untuk I/you/we/they; pilih 'does' untuk he/she/it",
+          "Semua subjek selalu memakai 'does'",
+          "Semua subjek selalu memakai 'do'"
+        ],
+        ans: 1,
+        exp: "Pilih 'do' untuk I/you/we/they; pilih 'does' untuk he/she/it."
+      }
+    ];
+
+    // 5 Soal Isian Singkat (Soal Latihan Bagian II)
+    const ISIAN_QUESTIONS = [
+      {
+        q: "Lengkapi kalimat rutinitas berikut: She __________ (study) every day.",
+        accepted: ["studies"],
+        displayAns: "studies",
+        exp: "Subjek 'She' + 'study' berubah menjadi 'studies'."
+      },
+      {
+        q: "Lengkapi kalimat negatif berikut: I __________ (do not) drink coffee.",
+        accepted: ["don't", "dont", "do not"],
+        displayAns: "don't (atau do not)",
+        exp: "Subjek 'I' menggunakan 'don't' / 'do not' + Verb 1."
+      },
+      {
+        q: "Lengkapi kalimat tanya berikut: __________ he like English?",
+        accepted: ["does"],
+        displayAns: "Does",
+        exp: "Subjek 'he' menggunakan kata bantu tanya 'Does'."
+      },
+      {
+        q: "Ingat aturan penting! Lengkapi: Does she __________ (study)?",
+        accepted: ["study"],
+        displayAns: "study",
+        exp: "Setelah 'Does', kata kerja kembali ke bentuk dasar: study (bukan studies)."
+      },
+      {
+        q: "Lengkapi perubahan kata kerja (he/she/it): watch -> __________",
+        accepted: ["watches"],
+        displayAns: "watches",
+        exp: "Kata kerja berakhiran -ch seperti 'watch' ditambah -es menjadi 'watches'."
+      }
+    ];
+
+    /* =====================================================================
+       STATE APLIKASI & PENYIMPANAN LOCALSTORAGE
+       ===================================================================== */
+
+    function createEmptyStudentRecord(nama, absen) {
+      return {
+        nama: nama.trim(),
+        absen: absen.trim(),
+        gameScore: 0,
+        latihan: null, // { pgCorrect, isianCorrect, totalScore, timestamp }
+        refleksi: null // { mood, aturan, kalimat, tantangan, timestamp }
+      };
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return {
+            currentKey: null,
+            students: {}
+          };
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          currentKey: parsed.currentKey || null,
+          students: parsed.students || {}
+        };
+      } catch (err) {
+        return { currentKey: null, students: {} };
+      }
+    }
+
+    let appState = loadAppState();
+
+    // State permainan aktif
+    let gameState = {
+      playerMode: 1, // 1 atau 2
+      gameType: 'speed', // 'speed' | 'verb' | 'puzzle'
+      p1Score: 0,
+      p2Score: 0,
+      turn: 1, // 1 atau 2 saat mode 2P
+      roundIndex: 0,
+      timeLeft: 15,
+      timerId: null,
+      puzzleSelected: [], // array of { word, bankIdx }
+      answeredLock: false,
+      lastFeedback: null
+    };
+
+    let selectedMood = 4;
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        showToast('Gagal menyimpan data ke penyimpanan browser.', 'error');
+      }
+    }
+
+    function getActiveStudent() {
+      if (!appState.currentKey || !appState.students[appState.currentKey]) {
+        return null;
+      }
+      return appState.students[appState.currentKey];
+    }
+
+    function makeStudentKey(nama, absen) {
+      return `${nama.trim().toLowerCase()}__${absen.trim().toLowerCase()}`;
+    }
+
+    /* =====================================================================
+       UTILITAS UI: TOAST & SPEECH SYNTHESIS (SUARA BAHASA INGGRIS)
+       ===================================================================== */
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colorMap = {
+        info: 'bg-blue-900 text-white border-amber-400',
+        success: 'bg-emerald-700 text-white border-emerald-300',
+        warning: 'bg-amber-500 text-blue-950 border-white',
+        error: 'bg-rose-700 text-white border-rose-300'
+      };
+      toast.className = `pointer-events-auto border-2 ${colorMap[type] || colorMap.info} px-4 py-3 rounded-2xl shadow-xl font-semibold text-xs sm:text-sm animate-pop`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3000);
+    }
+
+    function speakEnglish(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Fitur suara tidak didukung di browser ini. Contoh: "' + text + '"', 'warning');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        utter.pitch = 1.02;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast('Tidak dapat memutar suara saat ini.', 'warning');
+      }
+    }
+
+    /* =====================================================================
+       NAVIGASI ANTAR HALAMAN
+       ===================================================================== */
+
+    function navigateTo(pageId, skipAuthCheck = false) {
+      const protectedPages = ['materi', 'game', 'latihan', 'refleksi'];
+      const student = getActiveStudent();
+
+      if (!skipAuthCheck && protectedPages.includes(pageId) && !student) {
+        showToast('Silakan isi Nama Lengkap dan Nomor Absen di Halaman Login terlebih dahulu!', 'warning');
+        pageId = 'login';
+      }
+
+      // Hentikan timer game saat pindah halaman
+      if (pageId !== 'game' && gameState.timerId) {
+        clearInterval(gameState.timerId);
+        gameState.timerId = null;
+      }
+
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.add('hidden');
+      });
+
+      const targetSec = document.getElementById(`page-${pageId}`);
+      if (targetSec) {
+        targetSec.classList.remove('hidden');
+      }
+
+      // Perbarui status tombol navigasi aktif
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-nav') === pageId;
+        if (isActive) {
+          btn.className = 'nav-btn flex-1 min-w-[105px] px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer bg-amber-400 text-blue-950 shadow';
+        } else {
+          btn.className = 'nav-btn flex-1 min-w-[105px] px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer text-blue-100 hover:bg-blue-800 hover:text-white';
+        }
+      });
+
+      syncStudentUI();
+
+      if (pageId === 'game') {
+        initGameRound();
+      } else if (pageId === 'latihan') {
+        renderLatihanQuestions();
+      } else if (pageId === 'refleksi') {
+        loadReflectionToForm();
+        renderRekap();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =====================================================================
+       LOGIKA LOGIN & PROGRES SISWA
+       ===================================================================== */
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const namaInput = document.getElementById('input-nama');
+      const absenInput = document.getElementById('input-absen');
+
+      const nama = namaInput.value.trim();
+      const absen = absenInput.value.trim();
+
+      if (!nama || !absen) {
+        showToast('Nama Lengkap dan Nomor Absen wajib diisi!', 'error');
+        return;
+      }
+
+      const key = makeStudentKey(nama, absen);
+      if (!appState.students[key]) {
+        appState.students[key] = createEmptyStudentRecord(nama, absen);
+      } else {
+        appState.students[key].nama = nama;
+        appState.students[key].absen = absen;
+      }
+      appState.currentKey = key;
+      saveAppState();
+      syncStudentUI();
+
+      showToast(`Selamat datang, ${nama} (Absen ${absen})!`, 'success');
+      navigateTo('materi', true);
+    }
+
+    function fillSampleStudent() {
+      document.getElementById('input-nama').value = 'Rania Putri Maharani';
+      document.getElementById('input-absen').value = '07';
+      showToast('Contoh data siswa terisi. Klik "Masuk & Mulai Belajar".', 'info');
+    }
+
+    function quickSelectStudent(key) {
+      if (!appState.students[key]) return;
+      appState.currentKey = key;
+      saveAppState();
+      syncStudentUI();
+      showToast(`Beralih ke siswa: ${appState.students[key].nama}`, 'info');
+      navigateTo('materi', true);
+    }
+
+    function clearCurrentProgress() {
+      appState = { currentKey: null, students: {} };
+      saveAppState();
+      document.getElementById('input-nama').value = '';
+      document.getElementById('input-absen').value = '';
+      syncStudentUI();
+      showToast('Semua data siswa di perangkat ini telah dihapus.', 'info');
+    }
+
+    function syncStudentUI() {
+      const student = getActiveStudent();
+      const headerBadge = document.getElementById('header-student-badge');
+      const headerText = document.getElementById('header-student-text');
+      const loginLabel = document.getElementById('btn-login-label');
+      const strip = document.getElementById('student-progress-strip');
+
+      if (student) {
+        headerBadge.classList.remove('hidden');
+        headerBadge.classList.add('flex');
+        headerText.textContent = `${student.nama} (#${student.absen})`;
+        loginLabel.textContent = 'Ganti Siswa';
+
+        strip.classList.remove('hidden');
+        document.getElementById('strip-nama').textContent = student.nama;
+        document.getElementById('strip-absen').textContent = student.absen;
+        document.getElementById('strip-game').textContent = `${student.gameScore} pts`;
+        document.getElementById('strip-latihan').textContent = student.latihan ? `${student.latihan.totalScore}/100` : 'Belum';
+        document.getElementById('strip-refleksi').textContent = student.refleksi ? `Skor ${student.refleksi.mood}/5` : 'Belum';
+
+        document.getElementById('p1-name').textContent = `${student.nama} (Absen ${student.absen})`;
+      } else {
+        headerBadge.classList.add('hidden');
+        headerBadge.classList.remove('flex');
+        loginLabel.textContent = 'Login Siswa';
+        strip.classList.add('hidden');
+        document.getElementById('p1-name').textContent = 'Player 1';
+      }
+
+      // Render riwayat siswa tersimpan di halaman login
+      const keys = Object.keys(appState.students);
+      const historyBox = document.getElementById('saved-students-box');
+      const historyList = document.getElementById('saved-students-list');
+      if (keys.length > 0) {
+        historyBox.classList.remove('hidden');
+        historyList.innerHTML = keys.map(k => {
+          const s = appState.students[k];
+          const isCurr = k === appState.currentKey;
+          return `
+            <button
+              type="button"
+              onclick="quickSelectStudent('${k.replace(/'/g, "\\'")}')"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                isCurr
+                  ? 'bg-blue-700 text-white border-blue-700'
+                  : 'bg-slate-100 hover:bg-blue-50 text-slate-800 border-slate-200'
+              }"
+            >
+              #${escapeHtml(s.absen)} • ${escapeHtml(s.nama)}
+            </button>
+          `;
+        }).join('');
+      } else {
+        historyBox.classList.add('hidden');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* =====================================================================
+       INTERAKSI MATERI: TIME EXPRESSIONS
+       ===================================================================== */
+
+    function selectTimeExpr(key) {
+      const item = TIME_EXPRESSIONS_DATA[key];
+      if (!item) return;
+
+      document.querySelectorAll('.te-btn').forEach(btn => {
+        const active = btn.getAttribute('data-te') === key;
+        if (active) {
+          btn.className = 'te-btn btn-tactile py-3 px-4 rounded-2xl bg-amber-400 text-blue-950 font-extrabold text-sm sm:text-base shadow cursor-pointer';
+        } else {
+          btn.className = 'te-btn btn-tactile py-3 px-4 rounded-2xl bg-blue-800 hover:bg-blue-700 text-white font-extrabold text-sm sm:text-base shadow cursor-pointer';
+        }
+      });
+
+      document.getElementById('te-title').textContent = item.title;
+      document.getElementById('te-example').innerHTML = `"${escapeHtml(item.example)}"`;
+      document.getElementById('te-meaning').textContent = item.meaning;
+
+      const speakBtn = document.getElementById('te-speak-btn');
+      speakBtn.setAttribute('onclick', `speakEnglish('${item.example.replace(/'/g, "\\'")}')`);
+    }
+
+    /* =====================================================================
+       GAME EDUKASI: 1P & 2P PADA 1 LAYAR PID (3 JENIS GAME)
+       ===================================================================== */
+
+    function setPlayerMode(mode) {
+      gameState.playerMode = mode;
+      gameState.p1Score = 0;
+      gameState.p2Score = 0;
+      gameState.turn = 1;
+      gameState.roundIndex = 0;
+
+      const btn1 = document.getElementById('mode-1p-btn');
+      const btn2 = document.getElementById('mode-2p-btn');
+      const p2Card = document.getElementById('p2-card');
+
+      if (mode === 1) {
+        btn1.className = 'btn-tactile px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-blue-700 text-white shadow cursor-pointer';
+        btn2.className = 'btn-tactile px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-slate-700 hover:bg-white cursor-pointer';
+        p2Card.classList.add('hidden');
+      } else {
+        btn2.className = 'btn-tactile px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 text-white shadow cursor-pointer';
+        btn1.className = 'btn-tactile px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-slate-700 hover:bg-white cursor-pointer';
+        p2Card.classList.remove('hidden');
+      }
+
+      updateScoreboardUI();
+      initGameRound();
+      showToast(mode === 2 ? 'Mode 2 Player aktif di 1 layar PID!' : 'Mode 1 Player aktif!', 'info');
+    }
+
+    function selectGameType(type) {
+      gameState.gameType = type;
+      gameState.roundIndex = 0;
+
+      const map = {
+        speed: 'game-tab-speed',
+        verb: 'game-tab-verb',
+        puzzle: 'game-tab-puzzle'
+      };
+
+      document.querySelectorAll('.game-tab-btn').forEach(btn => {
+        if (btn.id === map[type]) {
+          btn.className = 'game-tab-btn btn-tactile p-4 rounded-2xl border-2 border-blue-600 bg-blue-50 text-left shadow-md cursor-pointer';
+        } else {
+          btn.className = 'game-tab-btn btn-tactile p-4 rounded-2xl border-2 border-slate-200 bg-white text-left shadow-sm cursor-pointer';
+        }
+      });
+
+      initGameRound();
+    }
+
+    function updateScoreboardUI() {
+      document.getElementById('p1-score').textContent = gameState.p1Score;
+      document.getElementById('p2-score').textContent = gameState.p2Score;
+
+      const p1Card = document.getElementById('p1-card');
+      const p2Card = document.getElementById('p2-card');
+      const p1Badge = document.getElementById('p1-turn-badge');
+      const p2Badge = document.getElementById('p2-turn-badge');
+
+      if (gameState.playerMode === 1) {
+        p1Card.classList.add('border-amber-300');
+        p1Badge.textContent = 'Pemain Aktif';
+        p1Badge.classList.remove('hidden');
+      } else {
+        if (gameState.turn === 1) {
+          p1Card.className = 'bg-gradient-to-r from-blue-700 to-blue-600 text-white rounded-2xl p-4 sm:p-5 card-pop border-4 border-amber-300 flex items-center justify-between';
+          p2Card.className = 'bg-gradient-to-r from-emerald-700 to-teal-600 text-white rounded-2xl p-4 sm:p-5 card-pop border-4 border-transparent opacity-85 flex items-center justify-between';
+          p1Badge.textContent = 'Giliran P1';
+          p1Badge.classList.remove('hidden');
+          p2Badge.classList.add('hidden');
+        } else {
+          p2Card.className = 'bg-gradient-to-r from-emerald-700 to-teal-600 text-white rounded-2xl p-4 sm:p-5 card-pop border-4 border-amber-300 flex items-center justify-between';
+          p1Card.className = 'bg-gradient-to-r from-blue-700 to-blue-600 text-white rounded-2xl p-4 sm:p-5 card-pop border-4 border-transparent opacity-85 flex items-center justify-between';
+          p2Badge.textContent = 'Giliran P2';
+          p2Badge.classList.remove('hidden');
+          p1Badge.classList.add('hidden');
+        }
+      }
+    }
+
+    function awardPointsToActivePlayer(pts) {
+      if (gameState.turn === 1) {
+        gameState.p1Score += pts;
+      } else {
+        gameState.p2Score += pts;
+      }
+
+      // Simpan skor tertinggi / akumulasi ke progres siswa login
+      const student = getActiveStudent();
+      if (student) {
+        const bestCombined = Math.max(student.gameScore || 0, gameState.p1Score + (gameState.playerMode === 2 ? gameState.p2Score : 0));
+        student.gameScore = bestCombined;
+        saveAppState();
+        syncStudentUI();
+      }
+
+      updateScoreboardUI();
+    }
+
+    function advanceTurnAndRound() {
+      if (gameState.playerMode === 2) {
+        gameState.turn = gameState.turn === 1 ? 2 : 1;
+      } else {
+        gameState.turn = 1;
+      }
+      gameState.roundIndex += 1;
+      updateScoreboardUI();
+      initGameRound();
+    }
+
+    function initGameRound() {
+      if (gameState.timerId) {
+        clearInterval(gameState.timerId);
+        gameState.timerId = null;
+      }
+      gameState.answeredLock = false;
+      gameState.lastFeedback = null;
+      updateScoreboardUI();
+
+      if (gameState.gameType === 'speed') {
+        renderSpeedQuizRound();
+      } else if (gameState.gameType === 'verb') {
+        renderVerbMatchRound();
+      } else {
+        renderPuzzleRound();
+      }
+    }
+
+    /* --- 1. GAME ADU CEPAT (SPEED QUIZ) --- */
+    function renderSpeedQuizRound() {
+      const arena = document.getElementById('game-arena');
+      const item = SPEED_QUIZ_BANK[gameState.roundIndex % SPEED_QUIZ_BANK.length];
+      gameState.timeLeft = 15;
+
+      const turnLabel = gameState.playerMode === 2
+        ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold ${gameState.turn === 1 ? 'bg-blue-100 text-blue-900' : 'bg-emerald-100 text-emerald-900'}">Giliran Player ${gameState.turn}</span>`
+        : `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-950">Mode 1 Player</span>`;
+
+      arena.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="font-display font-bold text-lg sm:text-xl text-blue-950">⚡ Adu Cepat — Ronde #${gameState.roundIndex + 1}</span>
+              ${turnLabel}
+            </div>
+            <div id="speed-timer-badge" class="bg-amber-400 text-blue-950 font-display font-bold text-base sm:text-lg px-4 py-1.5 rounded-2xl shadow">
+              ⏱️ <span id="speed-timer-val">15</span>s
+            </div>
+          </div>
+
+          <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-5">
+            <p class="font-bold text-lg sm:text-xl text-slate-900">${escapeHtml(item.q)}</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="speed-options">
+            ${item.options.map((opt, idx) => `
+              <button
+                type="button"
+                onclick="handleSpeedAnswer(${idx})"
+                class="btn-tactile p-4 sm:p-5 rounded-2xl border-2 border-slate-200 hover:border-blue-600 bg-white hover:bg-blue-50/70 text-left font-bold text-sm sm:text-base text-slate-900 shadow-sm cursor-pointer"
+              >
+                <span class="inline-block w-7 h-7 rounded-lg bg-blue-100 text-blue-900 font-extrabold text-center leading-7 mr-2">${['A','B','C','D'][idx]}</span>
+                ${escapeHtml(opt)}
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="game-feedback-box" class="hidden rounded-2xl p-4"></div>
+        </div>
+      `;
+
+      gameState.timerId = setInterval(() => {
+        if (gameState.answeredLock) return;
+        gameState.timeLeft -= 1;
+        const timerEl = document.getElementById('speed-timer-val');
+        const badgeEl = document.getElementById('speed-timer-badge');
+        if (timerEl) timerEl.textContent = Math.max(0, gameState.timeLeft);
+        if (gameState.timeLeft <= 5 && badgeEl) {
+          badgeEl.className = 'bg-rose-600 text-white font-display font-bold text-base sm:text-lg px-4 py-1.5 rounded-2xl shadow animate-pulse';
+        }
+        if (gameState.timeLeft <= 0) {
+          clearInterval(gameState.timerId);
+          gameState.timerId = null;
+          handleSpeedAnswer(-1);
+        }
+      }, 1000);
+    }
+
+    function handleSpeedAnswer(selectedIdx) {
+      if (gameState.answeredLock) return;
+      gameState.answeredLock = true;
+      if (gameState.timerId) {
+        clearInterval(gameState.timerId);
+        gameState.timerId = null;
+      }
+
+      const item = SPEED_QUIZ_BANK[gameState.roundIndex % SPEED_QUIZ_BANK.length];
+      const fbBox = document.getElementById('game-feedback-box');
+      const isCorrect = selectedIdx === item.answer;
+
+      if (isCorrect) {
+        const bonus = Math.max(10, gameState.timeLeft * 2);
+        awardPointsToActivePlayer(bonus);
+        fbBox.className = 'rounded-2xl p-4 bg-emerald-50 border-2 border-emerald-400 text-emerald-950 animate-pop';
+        fbBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="font-display font-bold text-lg">🎉 Tepat! +${bonus} Poin untuk Player ${gameState.turn}</p>
+              <p class="text-sm mt-0.5">${escapeHtml(item.explain)}</p>
+            </div>
+            <button onclick="advanceTurnAndRound()" class="btn-tactile px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer">
+              Ronde Berikutnya →
+            </button>
+          </div>
+        `;
+      } else {
+        const reason = selectedIdx === -1 ? 'Waktu habis!' : 'Jawaban belum tepat.';
+        fbBox.className = 'rounded-2xl p-4 bg-rose-50 border-2 border-rose-300 text-rose-950 animate-pop';
+        fbBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="font-display font-bold text-lg">😅 ${reason} Jawaban benar: "${escapeHtml(item.options[item.answer])}"</p>
+              <p class="text-sm mt-0.5">${escapeHtml(item.explain)}</p>
+            </div>
+            <button onclick="advanceTurnAndRound()" class="btn-tactile px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm cursor-pointer">
+              Ronde Berikutnya →
+            </button>
+          </div>
+        `;
+      }
+      fbBox.classList.remove('hidden');
+    }
+
+    /* --- 2. GAME PILIHAN VERB YANG SESUAI (VERB MATCH) --- */
+    function renderVerbMatchRound() {
+      const arena = document.getElementById('game-arena');
+      const item = VERB_MATCH_BANK[gameState.roundIndex % VERB_MATCH_BANK.length];
+
+      const turnLabel = gameState.playerMode === 2
+        ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold ${gameState.turn === 1 ? 'bg-blue-100 text-blue-900' : 'bg-emerald-100 text-emerald-900'}">Giliran Player ${gameState.turn}</span>`
+        : `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-blue-100 text-blue-900">Mode 1 Player</span>`;
+
+      arena.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="font-display font-bold text-lg sm:text-xl text-blue-950">🔤 Pilihan Verb yang Sesuai — #${gameState.roundIndex + 1}</span>
+              ${turnLabel}
+            </div>
+            <button type="button" onclick="speakEnglish('${item.sentence.replace('_____', item.answer).replace(/'/g, "\\'")}')" class="btn-tactile text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-950 px-3.5 py-2 rounded-xl cursor-pointer">
+              🔊 Dengar Kalimat Benar
+            </button>
+          </div>
+
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-6 text-center">
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">Lengkapi Kata Kerja (Verb)</p>
+            <p class="font-display text-2xl sm:text-3xl font-bold text-blue-950">${escapeHtml(item.sentence)}</p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            ${item.choices.map(ch => `
+              <button
+                type="button"
+                onclick="handleVerbChoice('${ch.replace(/'/g, "\\'")}')"
+                class="btn-tactile py-4 px-4 rounded-2xl border-2 border-blue-200 hover:border-blue-600 bg-white hover:bg-blue-50 font-display font-bold text-lg sm:text-xl text-blue-950 shadow-sm cursor-pointer"
+              >
+                ${escapeHtml(ch)}
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="game-feedback-box" class="hidden rounded-2xl p-4"></div>
+        </div>
+      `;
+    }
+
+    function handleVerbChoice(chosen) {
+      if (gameState.answeredLock) return;
+      gameState.answeredLock = true;
+      const item = VERB_MATCH_BANK[gameState.roundIndex % VERB_MATCH_BANK.length];
+      const fbBox = document.getElementById('game-feedback-box');
+
+      if (chosen === item.answer) {
+        awardPointsToActivePlayer(20);
+        fbBox.className = 'rounded-2xl p-4 bg-emerald-50 border-2 border-emerald-400 text-emerald-950 animate-pop';
+        fbBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="font-display font-bold text-lg">🌟 Hebat! "${escapeHtml(chosen)}" tepat (+20 Poin untuk Player ${gameState.turn})</p>
+              <p class="text-sm mt-0.5">${escapeHtml(item.explain)}</p>
+            </div>
+            <button onclick="advanceTurnAndRound()" class="btn-tactile px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer">
+              Soal Berikutnya →
+            </button>
+          </div>
+        `;
+      } else {
+        fbBox.className = 'rounded-2xl p-4 bg-rose-50 border-2 border-rose-300 text-rose-950 animate-pop';
+        fbBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="font-display font-bold text-lg">💡 Pilihan "${escapeHtml(chosen)}" kurang tepat. Jawaban benar: "${escapeHtml(item.answer)}"</p>
+              <p class="text-sm mt-0.5">${escapeHtml(item.explain)}</p>
+            </div>
+            <button onclick="advanceTurnAndRound()" class="btn-tactile px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm cursor-pointer">
+              Soal Berikutnya →
+            </button>
+          </div>
+        `;
+      }
+      fbBox.classList.remove('hidden');
+    }
+
+    /* --- 3. GAME SUSUN PUZZLE KALIMAT (SENTENCE PUZZLE) --- */
+    function renderPuzzleRound() {
+      const arena = document.getElementById('game-arena');
+      const item = PUZZLE_BANK[gameState.roundIndex % PUZZLE_BANK.length];
+      gameState.puzzleSelected = [];
+
+      // Acak urutan potongan kata
+      const shuffled = item.words
+        .map((word, idx) => ({ word, idx, sortKey: Math.random() }))
+        .sort((a, b) => a.sortKey - b.sortKey);
+
+      const turnLabel = gameState.playerMode === 2
+        ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold ${gameState.turn === 1 ? 'bg-blue-100 text-blue-900' : 'bg-emerald-100 text-emerald-900'}">Giliran Player ${gameState.turn}</span>`
+        : `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-purple-100 text-purple-900">Mode 1 Player</span>`;
+
+      arena.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="font-display font-bold text-lg sm:text-xl text-blue-950">🧩 Susun Puzzle Kalimat — #${gameState.roundIndex + 1}</span>
+              ${turnLabel}
+            </div>
+            <span class="text-xs font-bold bg-amber-100 text-amber-950 px-3 py-1.5 rounded-xl">
+              Petunjuk: ${escapeHtml(item.hint)}
+            </span>
+          </div>
+
+          <!-- Area Susunan Jawaban -->
+          <div id="puzzle-answer-slot" class="min-h-[76px] bg-blue-50/90 border-2 border-dashed border-blue-400 rounded-2xl p-4 flex flex-wrap items-center gap-2.5">
+            <span id="puzzle-placeholder" class="text-sm text-blue-500 font-medium">
+              Ketuk potongan kata di bawah untuk menyusun kalimat...
+            </span>
+          </div>
+
+          <!-- Bank Potongan Kata -->
+          <div id="puzzle-bank-slot" class="flex flex-wrap items-center gap-3">
+            ${shuffled.map(w => `
+              <button
+                type="button"
+                id="pword-${w.idx}"
+                onclick="togglePuzzleWord(${w.idx}, '${w.word.replace(/'/g, "\\'")}')"
+                class="btn-tactile px-4 py-3 rounded-2xl bg-amber-300 hover:bg-amber-400 text-blue-950 font-display font-bold text-base sm:text-lg shadow border-2 border-amber-500 cursor-pointer"
+              >
+                ${escapeHtml(w.word)}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button
+              type="button"
+              onclick="renderPuzzleRound()"
+              class="btn-tactile px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm cursor-pointer"
+            >
+              ↺ Acak Ulang
+            </button>
+            <button
+              type="button"
+              onclick="checkPuzzleAnswer()"
+              class="btn-tactile px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-base shadow cursor-pointer"
+            >
+              ✓ Cek Kalimat
+            </button>
+          </div>
+
+          <div id="game-feedback-box" class="hidden rounded-2xl p-4"></div>
+        </div>
+      `;
+    }
+
+    function togglePuzzleWord(idx, word) {
+      if (gameState.answeredLock) return;
+      const btn = document.getElementById(`pword-${idx}`);
+      const existingPos = gameState.puzzleSelected.findIndex(x => x.idx === idx);
+
+      if (existingPos >= 0) {
+        gameState.puzzleSelected.splice(existingPos, 1);
+        if (btn) btn.classList.remove('opacity-35', 'pointer-events-none');
+      } else {
+        gameState.puzzleSelected.push({ idx, word });
+        if (btn) btn.classList.add('opacity-35', 'pointer-events-none');
+      }
+
+      renderPuzzleSlot();
+    }
+
+    function renderPuzzleSlot() {
+      const slot = document.getElementById('puzzle-answer-slot');
+      if (!slot) return;
+
+      if (gameState.puzzleSelected.length === 0) {
+        slot.innerHTML = `<span class="text-sm text-blue-500 font-medium">Ketuk potongan kata di bawah untuk menyusun kalimat...</span>`;
+        return;
+      }
+
+      slot.innerHTML = gameState.puzzleSelected.map(item => `
+        <button
+          type="button"
+          onclick="togglePuzzleWord(${item.idx}, '${item.word.replace(/'/g, "\\'")}')"
+          class="px-4 py-2.5 rounded-xl bg-blue-700 text-white font-display font-bold text-base sm:text-lg shadow cursor-pointer"
+          title="Klik untuk mengembalikan"
+        >
+          ${escapeHtml(item.word)} ✕
+        </button>
+      `).join('');
+    }
+
+    function checkPuzzleAnswer() {
+      if (gameState.answeredLock) return;
+      if (gameState.puzzleSelected.length === 0) {
+        showToast('Susun potongan kata terlebih dahulu ya!', 'warning');
+        return;
+      }
+
+      const item = PUZZLE_BANK[gameState.roundIndex % PUZZLE_BANK.length];
+      const built = gameState.puzzleSelected.map(x => x.word).join(' ');
+      const fbBox = document.getElementById('game-feedback-box');
+
+      if (built === item.correct) {
+        gameState.answeredLock = true;
+        awardPointsToActivePlayer(25);
+        speakEnglish(item.correct);
+        fbBox.className = 'rounded-2xl p-4 bg-emerald-50 border-2 border-emerald-400 text-emerald-950 animate-pop';
+        fbBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="font-display font-bold text-lg">🎉 Mantap! Kalimat tersusun sempurna (+25 Poin untuk Player ${gameState.turn})</p>
+              <p class="text-sm font-semibold mt-0.5">"${escapeHtml(item.correct)}"</p>
+            </div>
+            <button onclick="advanceTurnAndRound()" class="btn-tactile px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer">
+              Puzzle Berikutnya →
+            </button>
+          </div>
+        `;
+        fbBox.classList.remove('hidden');
+      } else {
+        fbBox.className = 'rounded-2xl p-4 bg-amber-50 border-2 border-amber-400 text-amber-950 animate-pop';
+        fbBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="font-display font-bold text-base">Susunan saat ini: "${escapeHtml(built)}"</p>
+              <p class="text-sm mt-0.5">Belum sesuai urutan kalimat yang benar. Klik kata di atas untuk melepas atau tekan "Acak Ulang".</p>
+            </div>
+          </div>
+        `;
+        fbBox.classList.remove('hidden');
+      }
+    }
+
+    /* =====================================================================
+       SOAL LATIHAN: 10 PILIHAN GANDA + 5 ISIAN SINGKAT
+       ===================================================================== */
+
+    function renderLatihanQuestions() {
+      const pgContainer = document.getElementById('pg-questions-container');
+      const isianContainer = document.getElementById('isian-questions-container');
+
+      pgContainer.innerHTML = PG_QUESTIONS.map((qItem, idx) => `
+        <div class="bg-slate-50/90 border-2 border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3" id="pg-card-${idx}">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">
+            ${idx + 1}. ${escapeHtml(qItem.q)}
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${qItem.options.map((opt, oIdx) => `
+              <label class="flex items-center gap-2.5 bg-white border border-slate-200 hover:border-blue-400 rounded-xl p-3 cursor-pointer text-xs sm:text-sm font-medium">
+                <input type="radio" name="pg_${idx}" value="${oIdx}" class="w-4 h-4 text-blue-600 accent-blue-600" />
+                <span><strong>${['A','B','C','D'][oIdx]}.</strong> ${escapeHtml(opt)}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="pg-exp-${idx}" class="hidden text-xs sm:text-sm rounded-xl p-3"></div>
+        </div>
+      `).join('');
+
+      isianContainer.innerHTML = ISIAN_QUESTIONS.map((item, idx) => `
+        <div class="bg-amber-50/60 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 space-y-3" id="isian-card-${idx}">
+          <label for="isian-input-${idx}" class="block font-bold text-slate-900 text-sm sm:text-base">
+            ${idx + 1}. ${escapeHtml(item.q)}
+          </label>
+          <input
+            id="isian-input-${idx}"
+            type="text"
+            placeholder="Ketik jawaban singkat di sini..."
+            class="w-full sm:max-w-md px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-blue-600 bg-white outline-none text-sm font-semibold"
+          />
+          <div id="isian-exp-${idx}" class="hidden text-xs sm:text-sm rounded-xl p-3"></div>
+        </div>
+      `).join('');
+
+      const student = getActiveStudent();
+      const scoreDisp = document.getElementById('latihan-score-display');
+      if (student && student.latihan) {
+        scoreDisp.textContent = `${student.latihan.totalScore} / 100`;
+      } else {
+        scoreDisp.textContent = 'Belum Dikerjakan';
+      }
+    }
+
+    function resetLatihanForm() {
+      renderLatihanQuestions();
+      document.getElementById('latihan-summary-box').classList.add('hidden');
+      showToast('Jawaban latihan dikosongkan.', 'info');
+    }
+
+    function submitLatihan() {
+      let pgCorrect = 0;
+      let isianCorrect = 0;
+
+      // Periksa 10 soal Pilihan Ganda
+      PG_QUESTIONS.forEach((qItem, idx) => {
+        const chosenRadio = document.querySelector(`input[name="pg_${idx}"]:checked`);
+        const expBox = document.getElementById(`pg-exp-${idx}`);
+        const card = document.getElementById(`pg-card-${idx}`);
+        const userAns = chosenRadio ? parseInt(chosenRadio.value, 10) : -1;
+        const ok = userAns === qItem.ans;
+        if (ok) pgCorrect += 1;
+
+        expBox.classList.remove('hidden');
+        if (ok) {
+          card.className = 'bg-emerald-50/70 border-2 border-emerald-400 rounded-2xl p-4 sm:p-5 space-y-3';
+          expBox.className = 'text-xs sm:text-sm rounded-xl p-3 bg-emerald-100 text-emerald-950 font-medium';
+          expBox.innerHTML = `✓ <strong>Benar!</strong> ${escapeHtml(qItem.exp)}`;
+        } else {
+          card.className = 'bg-rose-50/70 border-2 border-rose-300 rounded-2xl p-4 sm:p-5 space-y-3';
+          expBox.className = 'text-xs sm:text-sm rounded-xl p-3 bg-rose-100 text-rose-950 font-medium';
+          expBox.innerHTML = `✕ <strong>Kurang tepat</strong> (Jawaban: <strong>${['A','B','C','D'][qItem.ans]}. ${escapeHtml(qItem.options[qItem.ans])}</strong>). ${escapeHtml(qItem.exp)}`;
+        }
+      });
+
+      // Periksa 5 soal Isian Singkat (bobot 15 soal -> skala 100)
+      ISIAN_QUESTIONS.forEach((item, idx) => {
+        const inputEl = document.getElementById(`isian-input-${idx}`);
+        const expBox = document.getElementById(`isian-exp-${idx}`);
+        const card = document.getElementById(`isian-card-${idx}`);
+        const rawVal = (inputEl ? inputEl.value : '').trim().toLowerCase().replace(/\s+/g, ' ');
+        const ok = item.accepted.includes(rawVal);
+        if (ok) isianCorrect += 1;
+
+        expBox.classList.remove('hidden');
+        if (ok) {
+          card.className = 'bg-emerald-50/70 border-2 border-emerald-400 rounded-2xl p-4 sm:p-5 space-y-3';
+          expBox.className = 'text-xs sm:text-sm rounded-xl p-3 bg-emerald-100 text-emerald-950 font-medium';
+          expBox.innerHTML = `✓ <strong>Benar!</strong> ${escapeHtml(item.exp)}`;
+        } else {
+          card.className = 'bg-rose-50/70 border-2 border-rose-300 rounded-2xl p-4 sm:p-5 space-y-3';
+          expBox.className = 'text-xs sm:text-sm rounded-xl p-3 bg-rose-100 text-rose-950 font-medium';
+          expBox.innerHTML = `✕ Jawaban yang diharapkan: <strong>${escapeHtml(item.displayAns)}</strong>. ${escapeHtml(item.exp)}`;
+        }
+      });
+
+      const totalQuestions = PG_QUESTIONS.length + ISIAN_QUESTIONS.length; // 15 soal
+      const totalRight = pgCorrect + isianCorrect;
+      const score100 = Math.round((totalRight / totalQuestions) * 100);
+
+      document.getElementById('latihan-score-display').textContent = `${score100} / 100`;
+      document.getElementById('latihan-summary-box').classList.remove('hidden');
+      document.getElementById('latihan-result-title').textContent =
+        score100 >= 80 ? '🌟 Luar Biasa! Pemahamanmu Sangat Baik!' :
+        score100 >= 65 ? '👍 Bagus! Terus Latih Aturan -s/-es & do/does!' :
+        '💪 Semangat! Ulas Kembali Materi & Coba Lagi!';
+      document.getElementById('latihan-result-desc').textContent =
+        `Pilihan Ganda benar ${pgCorrect} dari ${PG_QUESTIONS.length} soal • Isian Singkat benar ${isianCorrect} dari ${ISIAN_QUESTIONS.length} soal (Total benar ${totalRight}/${totalQuestions}).`;
+      document.getElementById('latihan-final-score').textContent = `${score100} / 100`;
+
+      const student = getActiveStudent();
+      if (student) {
+        student.latihan = {
+          pgCorrect,
+          isianCorrect,
+          totalScore: score100,
+          timestamp: new Date().toLocaleString('id-ID')
+        };
+        saveAppState();
+        syncStudentUI();
+      }
+
+      showToast(`Nilai latihan kamu: ${score100}/100 (tersimpan otomatis).`, 'success');
+    }
+
+    /* =====================================================================
+       REFLEKSI & REKAP HASIL BELAJAR
+       ===================================================================== */
+
+    function setMoodRating(val) {
+      selectedMood = val;
+      document.querySelectorAll('.mood-btn').forEach(btn => {
+        const m = parseInt(btn.getAttribute('data-mood'), 10);
+        if (m === val) {
+          btn.className = 'mood-btn p-3 rounded-xl border-2 border-blue-700 bg-blue-700 text-white font-bold text-xs sm:text-sm shadow cursor-pointer';
+        } else {
+          btn.className = 'mood-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-800 font-bold text-xs sm:text-sm hover:border-amber-400 cursor-pointer';
+        }
+      });
+    }
+
+    function loadReflectionToForm() {
+      const student = getActiveStudent();
+      if (student && student.refleksi) {
+        setMoodRating(student.refleksi.mood || 4);
+        document.getElementById('refl-aturan').value = student.refleksi.aturan || '';
+        document.getElementById('refl-kalimat').value = student.refleksi.kalimat || '';
+        document.getElementById('refl-tantangan').value = student.refleksi.tantangan || '';
+        document.getElementById('refleksi-status-text').textContent = `Tersimpan pada ${student.refleksi.timestamp}`;
+      } else {
+        setMoodRating(4);
+        document.getElementById('refl-aturan').value = '';
+        document.getElementById('refl-kalimat').value = '';
+        document.getElementById('refl-tantangan').value = '';
+        document.getElementById('refleksi-status-text').textContent = 'Belum disimpan ke progres siswa.';
+      }
+    }
+
+    function saveReflection(event) {
+      event.preventDefault();
+      const student = getActiveStudent();
+      if (!student) {
+        showToast('Silakan login terlebih dahulu!', 'warning');
+        navigateTo('login');
+        return;
+      }
+
+      const aturan = document.getElementById('refl-aturan').value.trim();
+      const kalimat = document.getElementById('refl-kalimat').value.trim();
+      const tantangan = document.getElementById('refl-tantangan').value.trim();
+
+      if (!aturan || !kalimat || !tantangan) {
+        showToast('Mohon lengkapi semua kolom refleksi.', 'error');
+        return;
+      }
+
+      student.refleksi = {
+        mood: selectedMood,
+        aturan,
+        kalimat,
+        tantangan,
+        timestamp: new Date().toLocaleString('id-ID')
+      };
+
+      saveAppState();
+      syncStudentUI();
+      renderRekap();
+      document.getElementById('refleksi-status-text').textContent = `Tersimpan pada ${student.refleksi.timestamp}`;
+      showToast('Refleksi pembelajaran berhasil disimpan!', 'success');
+    }
+
+    function renderRekap() {
+      const student = getActiveStudent();
+      const box = document.getElementById('rekap-content');
+      if (!student) return;
+
+      const latText = student.latihan
+        ? `${student.latihan.totalScore} / 100 (PG ${student.latihan.pgCorrect}/10, Isian ${student.latihan.isianCorrect}/5)`
+        : 'Belum dikerjakan';
+
+      const reflText = student.refleksi
+        ? `Skor ${student.refleksi.mood}/5 • "${escapeHtml(student.refleksi.kalimat)}"`
+        : 'Belum diisi';
+
+      box.innerHTML = `
+        <div class="bg-white rounded-2xl p-4 border border-blue-200">
+          <div class="text-xs font-bold uppercase text-slate-500">Identitas Siswa</div>
+          <div class="font-bold text-blue-950 text-base mt-1">${escapeHtml(student.nama)}</div>
+          <div class="text-xs text-slate-600 mt-0.5">No. Absen: <strong>${escapeHtml(student.absen)}</strong></div>
+          <div class="text-xs text-slate-500 mt-1">Kelas 7 • Semester 2 • SMPN 1 Kelumpang Barat</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-amber-200">
+          <div class="text-xs font-bold uppercase text-slate-500">Skor Game Edukasi</div>
+          <div class="font-display text-2xl font-bold text-amber-700 mt-1">${student.gameScore} Poin</div>
+          <div class="text-xs text-slate-600 mt-1">Adu Cepat • Verb Match • Puzzle</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-emerald-200">
+          <div class="text-xs font-bold uppercase text-slate-500">Nilai Soal Latihan</div>
+          <div class="font-bold text-emerald-700 text-sm mt-1">${escapeHtml(latText)}</div>
+          <div class="text-xs text-slate-500 mt-1">${student.latihan ? 'Update: ' + escapeHtml(student.latihan.timestamp) : '10 PG + 5 Isian'}</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-purple-200">
+          <div class="text-xs font-bold uppercase text-slate-500">Status Refleksi</div>
+          <div class="font-bold text-purple-900 text-xs sm:text-sm mt-1">${reflText}</div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       INISIALISASI SAAT HALAMAN DIMUAT
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      syncStudentUI();
+      setMoodRating(4);
+      const activeStudent = getActiveStudent();
+      if (activeStudent) {
+        navigateTo('materi', true);
+      } else {
+        navigateTo('login', true);
+      }
+    });
+  </script>
+</body>
+</html>
